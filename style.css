@@ -1,0 +1,1125 @@
+/* =====================================================================
+   AQUATECH - style.css
+
+   CORES USADAS (para trocar uma cor, use Ctrl+H e substitua no arquivo todo):
+     #050f1c  fundo da página
+     #0a1d33  fundo de áreas (header, footer, topo)
+     #0e2846  fundo dos cartões
+     #1f5f93  bordas
+     #eaf4fb  texto principal
+     #9bbbd0  texto secundário
+     #1d8fe8  azul principal (botões)
+     #4cc2ff  azul claro (destaques)
+
+   COMO MEXER NOS EFEITOS DO MOUSE:
+     transition  = quanto tempo o efeito demora (0.3s). Aumente para ficar mais lento.
+     :hover      = o que muda quando o mouse passa por cima.
+     scale(1.05) = aumenta 5% o tamanho. scale(1.1) aumenta 10%. scale(1) é o tamanho normal.
+     translateY(-6px) = sobe 6px.   translateX(6px) = vai 6px para a direita.
+   ===================================================================== */
+
+
+/* ----- 1. BASE (vale para a página toda) ----- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-color: #050f1c;
+    color: #eaf4fb;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+
+/* ----- 2. CONTAINER: centraliza o conteúdo ----- */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.secao {
+    padding: 52px 0;
+}
+
+/* Título de cada seção */
+.titulo-secao {
+    margin-bottom: 32px;
+    padding-bottom: 14px;
+    font-size: 30px;
+    text-align: center;
+    border-bottom: 3px solid #1d8fe8;
+}
+
+
+/* ----- 3. LINHA: coloca os cartões lado a lado ----- */
+/* No HTML, use junto com "linha" quantas colunas você quer no computador:
+     col-2 = 2 colunas    col-3 = 3 colunas    col-4 = 4 colunas
+   Em tablet e celular o número de colunas diminui sozinho (veja a seção 18). */
+
+.linha {
+    display: grid;
+    gap: 24px;
+}
+
+.col-2 { grid-template-columns: repeat(2, 1fr); }
+.col-3 { grid-template-columns: repeat(3, 1fr); }
+.col-4 { grid-template-columns: repeat(4, 1fr); }
+
+
+/* ----- 4. CARTÃO: caixa usada em quase tudo ----- */
+
+.card {
+    padding: 28px;
+    background-image: linear-gradient(#11315a, #0b2140);
+    border: 2px solid #1f5f93;
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    transition: 0.3s;
+}
+
+/* Ao passar o mouse: sobe, aumenta um pouco e brilha */
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: #4cc2ff;
+    box-shadow: 0 0 24px rgba(76, 194, 255, 0.5);
+}
+
+
+/* ----- 5. HEADER ----- */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #0a1d33;
+    border-bottom: 3px solid #1d8fe8;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.header__barra {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.06);
+}
+
+.logo svg {
+    width: 40px;
+    height: 40px;
+    color: #4cc2ff;
+    transition: 0.4s;
+}
+
+/* O peixinho gira um pouquinho */
+.logo:hover svg {
+    transform: rotate(-12deg);
+}
+
+.logo span {
+    color: #4cc2ff;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.menu a {
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background-color: #11315a;
+    color: #4cc2ff;
+    transform: scale(1.1);
+}
+
+/* Botão da página em que você está */
+.menu a[aria-current="page"] {
+    background-color: #1d8fe8;
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 0 14px rgba(29, 143, 232, 0.7);
+}
+
+.menu a[aria-current="page"]:hover {
+    color: #ffffff;
+}
+
+
+/* ----- 6. TOPO DA PÁGINA INICIAL ----- */
+
+.hero {
+    padding: 100px 0 110px;
+    background-color: #0a1d33;
+    /* Foto do banner. O degradê escuro à esquerda ajuda a ler o texto.
+       Para trocar a foto, mude o nome do arquivo em assets/ */
+    background-image: linear-gradient(90deg, rgba(5, 15, 28, 0.85) 0%, rgba(5, 15, 28, 0) 65%), url('assets/banner.jpeg');
+    background-size: cover;
+    background-position: right center;
+    border-bottom: 3px solid #1d8fe8;
+}
+
+.hero__texto {
+    max-width: 620px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.hero h1 em {
+    display: block;
+    font-size: 66px;
+    font-style: normal;
+    letter-spacing: 2px;
+    color: #4cc2ff;
+}
+
+.hero p {
+    margin: 24px 0 32px;
+    font-size: 18px;
+    color: #9bbbd0;
+}
+
+
+/* ----- 7. TOPO DAS OUTRAS PÁGINAS ----- */
+
+.topo-pagina {
+    padding: 60px 0 44px;
+    text-align: center;
+    background-color: #0a1d33;
+    background-image: radial-gradient(circle at 50% 0%, #14507f, transparent 65%);
+    border-bottom: 3px solid #1d8fe8;
+}
+
+.topo-pagina h1 {
+    font-size: 42px;
+}
+
+.topo-pagina h1 span {
+    color: #4cc2ff;
+}
+
+.topo-pagina p {
+    margin-top: 10px;
+    color: #9bbbd0;
+}
+
+
+/* ----- 8. BOTÃO ----- */
+
+.botao {
+    display: inline-block;
+    padding: 15px 36px;
+    background-color: #1d8fe8;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 30px;
+    box-shadow: 0 0 20px rgba(29, 143, 232, 0.6);
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #4cc2ff;
+    color: #050f1c;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(76, 194, 255, 0.9);
+}
+
+
+/* ----- 9. PROBLEMA E SOLUÇÃO ----- */
+
+.pro-sol {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.pro-sol h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.pro-sol p {
+    color: #9bbbd0;
+    font-size: 15px;
+}
+
+.pro-sol p + p {
+    margin-top: 10px;
+}
+
+/* Bolinha com ! ou ✓ */
+.selo {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+    transition: 0.3s;
+}
+
+.pro-sol:hover .selo {
+    transform: scale(1.2);
+}
+
+.selo--erro {
+    background-color: #e5372f;
+}
+
+.selo--ok {
+    background-color: #1fb36b;
+}
+
+
+/* ----- 10. RECURSOS (cartões com ícone) ----- */
+
+.recurso {
+    text-align: center;
+}
+
+.recurso svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    color: #4cc2ff;
+    transition: 0.3s;
+}
+
+/* O ícone aumenta quando o mouse passa no cartão */
+.recurso:hover svg {
+    transform: scale(1.3);
+}
+
+.recurso h3 {
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.recurso p {
+    color: #9bbbd0;
+    font-size: 14px;
+}
+
+
+/* ----- 11. ESPAÇOS PARA IMAGENS ----- */
+
+/* Caixa onde vai a imagem (nos passos e nos componentes) */
+.imagem-vazia {
+    position: relative;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #0a1d33;
+    border: 2px dashed #1f5f93;
+    border-radius: 12px;
+    color: #9bbbd0;
+    font-size: 14px;
+}
+
+/* A imagem preenche a caixa toda e dá zoom ao passar o mouse */
+.imagem-vazia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.imagem-vazia img:hover {
+    transform: scale(1.12);
+}
+
+/* Passos do "Como funciona" */
+.passo {
+    padding: 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.passo .imagem-vazia {
+    border-radius: 0;
+    border-width: 0 0 2px 0;
+}
+
+.passo p {
+    padding: 18px 20px 22px;
+}
+
+.passo__numero {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1d8fe8;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(29, 143, 232, 0.8);
+}
+
+
+/* ----- 12. LISTAS ----- */
+
+/* Lista com ✓ (benefícios) */
+.lista-check li {
+    margin-bottom: 14px;
+    transition: 0.3s;
+}
+
+.lista-check li:hover {
+    transform: translateX(8px);
+    color: #4cc2ff;
+}
+
+.lista-check li::before {
+    content: "✓ ";
+    color: #1fb36b;
+    font-weight: bold;
+}
+
+.beneficios {
+    align-items: center;
+}
+
+.beneficios h2 {
+    margin-bottom: 18px;
+    font-size: 30px;
+}
+
+.frase {
+    padding-left: 26px;
+    border-left: 4px solid #1d8fe8;
+    font-size: 28px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.frase span {
+    color: #4cc2ff;
+}
+
+/* Etiquetas (público-alvo) */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.etiquetas li {
+    padding: 11px 20px;
+    background-color: #0e2846;
+    border: 2px solid #1f5f93;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.etiquetas li:hover {
+    background-color: #1d8fe8;
+    border-color: #4cc2ff;
+    transform: scale(1.1);
+}
+
+/* Cartão de componente: a imagem sempre fica alinhada embaixo */
+.componente {
+    display: flex;
+    flex-direction: column;
+}
+
+.componente h3 {
+    margin-bottom: 6px;
+    font-size: 19px;
+    color: #4cc2ff;
+}
+
+.componente p {
+    color: #9bbbd0;
+    font-size: 15px;
+}
+
+.componente p {
+    margin-bottom: 16px;
+}
+
+.componente .imagem-vazia {
+    margin-top: auto;
+}
+
+/* Fotos de componentes aparecem inteiras (sem cortar), sobre fundo branco */
+.componente .imagem-vazia img {
+    object-fit: contain;
+    background-color: #ffffff;
+}
+
+
+/* ----- 13. PASSOS NUMERADOS (página Configuração) ----- */
+
+.passos {
+    max-width: 680px;
+    margin: 0 auto 40px auto;
+}
+
+.passos li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding: 16px 22px;
+    background-image: linear-gradient(#11315a, #0b2140);
+    border: 2px solid #1f5f93;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.passos li:hover {
+    transform: translateX(10px);
+    border-color: #4cc2ff;
+}
+
+.passos li b {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1d8fe8;
+    color: #ffffff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.passos li:hover b {
+    transform: scale(1.2);
+}
+
+/* Caixas "3 refeições" e "20 porções" */
+.limites {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.limite {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.limite strong {
+    font-size: 46px;
+    line-height: 1;
+    color: #4cc2ff;
+}
+
+.limite span {
+    max-width: 180px;
+    color: #9bbbd0;
+    font-size: 14px;
+}
+
+/* Bolinhas dos LEDs (brilham) */
+.led {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    margin-right: 8px;
+    border-radius: 50%;
+}
+
+.led--verde {
+    background-color: #25d07d;
+    box-shadow: 0 0 10px #25d07d;
+}
+
+.led--amarelo {
+    background-color: #f5c431;
+    box-shadow: 0 0 10px #f5c431;
+}
+
+
+/* ----- 14. FOOTER ----- */
+
+.footer {
+    margin-top: 40px;
+    padding: 38px 24px;
+    text-align: center;
+    background-color: #0a1d33;
+    border-top: 3px solid #1d8fe8;
+    color: #9bbbd0;
+    font-size: 14px;
+}
+
+.footer strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 24px;
+    color: #4cc2ff;
+}
+
+
+/* ----- 15. PARA QUEM NÃO GOSTA DE MOVIMENTO (acessibilidade) ----- */
+/* Se a pessoa desativou animações no aparelho, os efeitos ficam parados. */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    .fundo-animado {
+        display: none;
+    }
+}
+
+
+/* ----- 16. PÁGINA CONFIGURAÇÃO: passo com imagem ao lado ----- */
+/* A classe "invertido" no HTML coloca a imagem na direita.
+   Sem ela, a imagem fica na esquerda. */
+
+.passo-config {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 32px;
+}
+
+.passo-config.invertido {
+    flex-direction: row-reverse;
+}
+
+.passo-config__imagem,
+.passo-config__texto {
+    flex: 1 1 340px;
+}
+
+/* A caixa se ajusta ao tamanho da imagem (telas do LCD já endireitadas) */
+.passo-config .imagem-vazia {
+    height: auto;
+    min-height: 120px;
+    border-style: solid;
+}
+
+.passo-config .imagem-vazia img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.passo-config__texto h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.passo-config__texto h3 b {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1d8fe8;
+    color: #ffffff;
+    font-size: 17px;
+    border-radius: 50%;
+}
+
+.passo-config__texto p {
+    color: #9bbbd0;
+}
+
+/* Lista de botões: "Botão 1 - o que faz" */
+.botoes li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.tecla {
+    flex: none;
+    min-width: 84px;
+    padding: 4px 12px;
+    background-color: #1d8fe8;
+    color: #ffffff;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.botoes-menu {
+    max-width: 680px;
+    margin: 0 auto 36px auto;
+}
+
+.botoes-menu .botoes li:first-child {
+    margin-top: 0;
+}
+
+/* Textos de apresentação */
+.publico-intro {
+    margin-bottom: 18px;
+    color: #9bbbd0;
+}
+
+.centro {
+    max-width: 680px;
+    margin: 0 auto 24px auto;
+    text-align: center;
+}
+
+.lista-larga {
+    max-width: 800px;
+}
+
+/* Nomes da equipe no footer */
+.footer__equipe {
+    margin-top: 12px;
+    color: #eaf4fb;
+}
+
+.footer__equipe span {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+
+
+/* ----- 17. PEIXES E BOLHAS QUE SE MEXEM AO ROLAR A PÁGINA ----- */
+/* A camada .fundo-animado fica fixa na tela. Os peixes e as bolhas dentro dela
+   se movem conforme você rola a página para baixo ou para cima.
+   (Em navegadores antigos, eles se movem sozinhos, devagar.)
+
+   Para mudar:
+   - left / top  = onde o peixe ou a bolha começa (em % da tela)
+   - width / height = tamanho
+   - opacity = transparência (0 some, 1 aparece inteiro)
+   - O movimento está nos @keyframes mais abaixo.                           */
+
+.fundo-animado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;   /* o mouse atravessa, não atrapalha os cliques */
+    z-index: 5;
+}
+
+/* Bolhas */
+.bolha {
+    position: absolute;
+    border: 2px solid #4cc2ff;
+    border-radius: 50%;
+    background-color: rgba(76, 194, 255, 0.12);
+    opacity: 0;
+    animation: bolha-sobe 16s linear infinite;
+}
+
+.bolha1 { left: 6%;  top: 90%;  width: 22px; height: 22px; }
+.bolha2 { left: 17%; top: 100%; width: 12px; height: 12px; animation-name: bolha-sobe-rapido; }
+.bolha3 { left: 44%; top: 95%;  width: 30px; height: 30px; }
+.bolha4 { left: 63%; top: 100%; width: 16px; height: 16px; animation-name: bolha-sobe-rapido; }
+.bolha5 { left: 82%; top: 88%;  width: 26px; height: 26px; }
+.bolha6 { left: 93%; top: 100%; width: 14px; height: 14px; animation-name: bolha-sobe-rapido; }
+
+@keyframes bolha-sobe {
+    0%   { transform: translate(0, 0);        opacity: 0; }
+    10%  { opacity: 0.7; }
+    50%  { transform: translate(22px, -60vh); }
+    90%  { opacity: 0.7; }
+    100% { transform: translate(-12px, -120vh); opacity: 0; }
+}
+
+@keyframes bolha-sobe-rapido {
+    0%   { transform: translate(0, 0);        opacity: 0; }
+    10%  { opacity: 0.7; }
+    50%  { transform: translate(-18px, -100vh); }
+    90%  { opacity: 0.7; }
+    100% { transform: translate(14px, -200vh); opacity: 0; }
+}
+
+/* Peixes */
+.peixe {
+    position: absolute;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    color: #4cc2ff;
+    opacity: 0.6;
+    animation: nada-direita 32s linear infinite;
+}
+
+.peixe1 { top: 24%; }
+.peixe2 { top: 52%; width: 48px; height: 48px; color: #1d8fe8; animation-name: nada-esquerda; }
+.peixe3 { top: 78%; width: 38px; height: 38px; animation-name: nada-direita; }
+
+/* scaleX(-1) vira o peixe para o outro lado */
+@keyframes nada-direita {
+    0%   { transform: translate(-100px, 0) scaleX(-1); }
+    25%  { transform: translate(25vw, -26px) scaleX(-1); }
+    50%  { transform: translate(50vw, 18px) scaleX(-1); }
+    75%  { transform: translate(75vw, -22px) scaleX(-1); }
+    100% { transform: translate(105vw, 10px) scaleX(-1); }
+}
+
+@keyframes nada-esquerda {
+    0%   { transform: translate(105vw, 0); }
+    25%  { transform: translate(75vw, 24px); }
+    50%  { transform: translate(50vw, -20px); }
+    75%  { transform: translate(25vw, 22px); }
+    100% { transform: translate(-100px, -10px); }
+}
+
+/* Navegadores com suporte: o movimento passa a seguir a rolagem da página */
+@supports (animation-timeline: scroll()) {
+    .bolha,
+    .peixe {
+        animation-duration: auto;
+        animation-iteration-count: 1;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+    }
+}
+
+
+/* ----- 18. TABLET E CELULAR ----- */
+/* Todos os ajustes de telas menores ficam juntos aqui.
+
+   Quantas colunas cada grupo de cartões usa:
+     .col-4 : 4 no computador, 2 no tablet e 2 no celular
+     .col-3 : 3 no computador, 2 no tablet e 1 no celular
+     .col-2 : 2 no computador, 2 no tablet e 1 no celular            */
+
+/* ----- Tablet (telas até 900px) ----- */
+@media (max-width: 900px) {
+    .col-3,
+    .col-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Se sobrar um cartão sozinho na última linha, ele ocupa a linha toda */
+    .col-3 > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .hero {
+        padding: 72px 0 80px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero h1 em {
+        font-size: 56px;
+    }
+}
+
+/* ----- Celular (telas até 680px) ----- */
+@media (max-width: 680px) {
+
+    /* Geral */
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .secao {
+        padding: 32px 0;
+    }
+
+    .titulo-secao {
+        margin-bottom: 22px;
+        padding-bottom: 10px;
+        font-size: 22px;
+    }
+
+    .linha {
+        gap: 16px;
+    }
+
+    .col-2,
+    .col-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .col-3 > :last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    /* Header: logo em cima, menu embaixo com 3 botões do mesmo tamanho */
+    .header__barra {
+        padding: 10px 16px;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .logo svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .menu {
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .menu a {
+        flex: 1;
+        padding: 9px 4px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    /* Topo da página inicial */
+    .hero {
+        padding: 44px 0 52px;
+        background-image: linear-gradient(rgba(5, 15, 28, 0.7), rgba(5, 15, 28, 0.7)), url('assets/banner.jpeg');
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .hero h1 em {
+        font-size: 44px;
+    }
+
+    .hero p {
+        margin: 14px 0 22px;
+        font-size: 15px;
+    }
+
+    .botao {
+        display: block;
+        text-align: center;
+    }
+
+    /* Topo das outras páginas */
+    .topo-pagina {
+        padding: 36px 0 26px;
+    }
+
+    .topo-pagina h1 {
+        font-size: 28px;
+    }
+
+    /* Problema e solução */
+    .pro-sol {
+        gap: 12px;
+    }
+
+    .pro-sol h2 {
+        font-size: 20px;
+    }
+
+    .selo {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    /* Recursos: 2 por linha, mais compactos */
+    .col-4 {
+        gap: 12px;
+    }
+
+    .recurso {
+        padding: 18px 12px;
+    }
+
+    .recurso svg {
+        width: 38px;
+        height: 38px;
+    }
+
+    .recurso h3 {
+        font-size: 15px;
+    }
+
+    .recurso p {
+        font-size: 13px;
+    }
+
+    /* Imagens */
+    .imagem-vazia {
+        height: 180px;
+    }
+
+    /* Benefícios */
+    .beneficios h2 {
+        font-size: 26px;
+    }
+
+    .frase {
+        padding-left: 18px;
+        font-size: 22px;
+    }
+
+    /* Configuração: imagem em cima, texto embaixo (nos dois lados) */
+    .passo-config {
+        gap: 14px;
+        margin-bottom: 24px;
+    }
+
+    .passo-config.invertido {
+        flex-direction: row;
+    }
+
+
+    .passo-config__texto h3 {
+        font-size: 19px;
+    }
+
+    .tecla {
+        min-width: 72px;
+        font-size: 13px;
+    }
+
+    .limites {
+        gap: 14px;
+        margin-top: 24px;
+    }
+
+    .limite {
+        flex: 1 1 100%;
+    }
+
+    /* Footer: nomes um embaixo do outro */
+    .footer {
+        padding: 28px 16px;
+    }
+
+    .footer__equipe span {
+        display: block;
+        margin: 2px 0;
+    }
+
+    /* Peixes e bolhas mais discretos para não atrapalhar a leitura */
+    .peixe {
+        width: 36px;
+        height: 36px;
+        opacity: 0.3;
+    }
+}
+
+/* ----- Telas de toque (celular e tablet) ----- */
+/* No toque não existe "passar o mouse", então os efeitos de tamanho
+   ficam desligados para nada ficar "preso" depois de tocar. */
+@media (hover: none) {
+    .card:hover,
+    .logo:hover,
+    .logo:hover svg,
+    .menu a:hover,
+    .botao:hover,
+    .lista-check li:hover,
+    .recurso:hover svg,
+    .pro-sol:hover .selo,
+    .imagem-vazia img:hover {
+        transform: none;
+    }
+}
+.botao-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px 16px;
+}
+
+.botao-container .botao {
+    max-width: 100%;
+    text-align: center;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 680px) {
+    .botao-container .botao {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 14px;
+    }
+}

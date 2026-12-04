@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes — AquaTech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PEIXES E BOLHAS: decoração que se mexe quando a página rola (veja a seção 18 do CSS) -->
+    <div class="fundo-animado" aria-hidden="true">
+        <span class="bolha bolha1"></span>
+        <span class="bolha bolha2"></span>
+        <span class="bolha bolha3"></span>
+        <span class="bolha bolha4"></span>
+        <span class="bolha bolha5"></span>
+        <span class="bolha bolha6"></span>
+        <svg class="peixe peixe1" viewBox="0 0 48 48"><path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="#050f1c"/></svg>
+        <svg class="peixe peixe2" viewBox="0 0 48 48"><path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="#050f1c"/></svg>
+        <svg class="peixe peixe3" viewBox="0 0 48 48"><path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="#050f1c"/></svg>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__barra">
+            <a class="logo" href="index.html"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="currentColor" stroke="none"/></svg><strong>Aqua<span>Tech</span></strong></a>
+            <nav class="menu">
+                <a href="index.html">Início</a>
+                <a href="configuracao.html">Configuração</a>
+                <a href="componentes.html" aria-current="page">Componentes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="topo-pagina">
+            <div class="container">
+                <h1>Componentes <span>usados</span></h1>
+                <p>O que foi usado para montar o AquaTech.</p>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="container">
+                <div class="linha col-3">
+                    <article class="card componente">
+                        <h3>Arduino</h3>
+                        <p>Controla todo o sistema.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/arduino.jpeg" alt="Arduino">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>4 botões</h3>
+                        <p>Usados para toda a configuração.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/botao.jpeg" alt="4 botões">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>LCD 16x2</h3>
+                        <p>Mostra horários, refeições, menus e informações do aquário.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/lcd.jpeg" alt="LCD 16x2">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>LED amarelo</h3>
+                        <p>Indica se é dia ou noite.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/led-amarelo.jpeg" alt="LED amarelo">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>LED verde</h3>
+                        <p>Indica que os peixes estão sendo alimentados naquele momento.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/led-verde.jpeg" alt="LED verde">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>Microservo</h3>
+                        <p>Faz a liberação da ração.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/microservo.jpeg" alt="Microservo, disco e reservatório">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>Protoboard</h3>
+                        <p>Placa onde os componentes são conectados sem precisar soldar.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/protoboard.jpeg" alt="Protoboard">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>Fios</h3>
+                        <p>Fazem as ligações elétricas entre o Arduino e os componentes.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/fios-jumpers.jpeg" alt="Fios">
+                        </div>
+                    </article>
+                    <article class="card componente">
+                        <h3>Resistores</h3>
+                        <p>Limitam a corrente elétrica nos circuitos, protegendo componentes como os LEDs.</p>
+                        <div class="imagem-vazia">
+                            <img src="assets/resistor.jpeg" alt="Resistores">
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <strong>AquaTech</strong>
+        <p>Etec Bento Quirino &middot; 1º Desenvolvimento de Sistemas, Manhã, Turma B</p>
+        <p>Sistemas Embarcados e IoT &middot; Prof. Tiago Jesus de Souza</p>
+        <p class="footer__equipe">Feito por: <span>Miguel Tokiaki Takahassi Nakashima</span><span>Wesley Henrique Cardoso Bueno</span><span>Nicolas Barbosa do Amaral</span><span>Murilo Barco Ianes</span></p>
+    </footer>
+
+</body>
+</html>

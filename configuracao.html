@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuração — AquaTech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PEIXES E BOLHAS: decoração que se mexe quando a página rola (veja a seção 18 do CSS) -->
+    <div class="fundo-animado" aria-hidden="true">
+        <span class="bolha bolha1"></span>
+        <span class="bolha bolha2"></span>
+        <span class="bolha bolha3"></span>
+        <span class="bolha bolha4"></span>
+        <span class="bolha bolha5"></span>
+        <span class="bolha bolha6"></span>
+        <svg class="peixe peixe1" viewBox="0 0 48 48"><path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="#050f1c"/></svg>
+        <svg class="peixe peixe2" viewBox="0 0 48 48"><path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="#050f1c"/></svg>
+        <svg class="peixe peixe3" viewBox="0 0 48 48"><path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="#050f1c"/></svg>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__barra">
+            <a class="logo" href="index.html"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z"/><circle cx="16" cy="22" r="1.8" fill="currentColor" stroke="none"/></svg><strong>Aqua<span>Tech</span></strong></a>
+            <nav class="menu">
+                <a href="index.html">Início</a>
+                <a href="configuracao.html" aria-current="page">Configuração</a>
+                <a href="componentes.html">Componentes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="topo-pagina">
+            <div class="container">
+                <h1>Como <span>configurar</span></h1>
+                <p>Toda a configuração é feita por botões, olhando o visor LCD.</p>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">Configuração inicial</h2>
+                <div class="passo-config">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/tela1.jpeg" alt="Tela do LCD: Digite as Horas">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>1</b>Horário atual</h3>
+                        <p>Ao ligar, o AquaTech pede o horário atual para o relógio interno funcionar.</p>
+                        <ul class="botoes"><li><b class="tecla">Botão 1</b> Muda a casa das horas</li><li><b class="tecla">Botão 2</b> Muda a casa dos minutos</li><li><b class="tecla">Botão 3</b> Confirma o horário</li></ul>
+                    </article>
+                </div>
+                <div class="passo-config invertido">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/tela2.jpeg" alt="Tela do LCD: dias da última limpeza">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>2</b>Dias desde a última limpeza</h3>
+                        <p>Informe há quantos dias o aquário foi limpo pela última vez.</p>
+                        <ul class="botoes"><li><b class="tecla">Botão 1</b> Aumenta o número</li><li><b class="tecla">Botão 2</b> Diminui o número</li><li><b class="tecla">Botão 3</b> Confirma</li></ul>
+                    </article>
+                </div>
+                <div class="passo-config">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/tela3.jpeg" alt="Tela do LCD: Hora refeição">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>3</b>Horário da primeira refeição</h3>
+                        <p>Em seguida, ele pede o horário da primeira refeição.</p>
+                        <ul class="botoes"><li><b class="tecla">Botão 1</b> Muda a casa das horas</li><li><b class="tecla">Botão 2</b> Muda a casa dos minutos</li><li><b class="tecla">Botão 3</b> Confirma o horário</li></ul>
+                    </article>
+                </div>
+                <div class="passo-config invertido">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/tela4.jpeg" alt="Tela do LCD: Porções">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>4</b>Porções da refeição</h3>
+                        <p>Agora escolha quantas porções de ração serão liberadas nessa refeição (até 20).</p>
+                        <ul class="botoes"><li><b class="tecla">Botão 1</b> Aumenta o número</li><li><b class="tecla">Botão 2</b> Diminui o número</li><li><b class="tecla">Botão 3</b> Confirma</li></ul>
+                    </article>
+                </div>
+                <div class="passo-config">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/tela5.jpeg" alt="Tela do LCD: Adicionar outra?">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>5</b>Salvar uma nova refeição?</h3>
+                        <p>O AquaTech pergunta se você quer salvar uma nova refeição.</p>
+                        <ul class="botoes"><li><b class="tecla">Botão 1</b> Responde sim</li><li><b class="tecla">Botão 2</b> Responde não</li></ul>
+                    </article>
+                </div>
+                <div class="limites">
+                    <div class="card limite"><strong>3</strong><span>refeições programadas, no máximo</span></div>
+                    <div class="card limite"><strong>20</strong><span>porções de ração por refeição, no máximo</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">Menus informativos</h2>
+                <p class="publico-intro centro">Depois da configuração inicial, o AquaTech vai para o menu, que exibe as informações. Em qualquer um dos menus, os botões fazem o seguinte:</p>
+                <div class="card botoes-menu">
+                    <ul class="botoes"><li><b class="tecla">Botão 1</b> Alterna entre os menus informativos</li><li><b class="tecla">Botão 2</b> Adiciona outra refeição</li><li><b class="tecla">Botão 3</b> Exclui as refeições salvas</li><li><b class="tecla">Botão 4</b> Reseta a contagem de dias desde a última limpeza do aquário</li></ul>
+                </div>
+                <div class="passo-config invertido">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/menu1.jpeg" alt="Menu 1 no LCD: hora atual e refeição">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>1</b>Menu informativo 1</h3>
+                        <p>Mostra o horário atual e indica quantas das refeições salvas já foram.</p>
+                                            </article>
+                </div>
+                <div class="passo-config">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/menu2.jpeg" alt="Menu 2 no LCD: próxima refeição">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>2</b>Menu informativo 2</h3>
+                        <p>Mostra somente o horário da refeição mais próxima.</p>
+                                            </article>
+                </div>
+                <div class="passo-config invertido">
+                    <div class="passo-config__imagem">
+                        <div class="imagem-vazia">
+                            <img src="assets/menu3.jpeg" alt="Menu 3 no LCD: dias desde a última limpeza">
+                        </div>
+                    </div>
+                    <article class="card passo-config__texto">
+                        <h3><b>3</b>Menu informativo 3</h3>
+                        <p>Mostra quantos dias faz desde a última limpeza do aquário.</p>
+                                            </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">O que os LEDs indicam</h2>
+                <div class="linha col-2">
+                    <article class="card componente"><h3><span class="led led--verde"></span>LED verde</h3><p>Os peixes estão sendo alimentados naquele momento.</p></article>
+                    <article class="card componente"><h3><span class="led led--amarelo"></span>LED amarelo</h3><p>Indica se é dia ou noite.</p></article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <strong>AquaTech</strong>
+        <p>Etec Bento Quirino &middot; 1º Desenvolvimento de Sistemas, Manhã, Turma B</p>
+        <p>Sistemas Embarcados e IoT &middot; Prof. Tiago Jesus de Souza</p>
+        <p class="footer__equipe">Feito por: <span>Miguel Tokiaki Takahassi Nakashima</span><span>Wesley Henrique Cardoso Bueno</span><span>Nicolas Barbosa do Amaral</span><span>Murilo Barco Ianes</span></p>
+    </footer>
+
+</body>
+</html>

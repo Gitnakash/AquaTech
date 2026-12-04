@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaTech — Alimentador automático de aquário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PEIXES E BOLHAS: decoração que se mexe quando a página rola (veja a seção 18 do CSS) -->
+    <div class="fundo-animado" aria-hidden="true">
+        <span class="bolha bolha1"></span>
+        <span class="bolha bolha2"></span>
+        <span class="bolha bolha3"></span>
+        <span class="bolha bolha4"></span>
+        <span class="bolha bolha5"></span>
+        <span class="bolha bolha6"></span>
+        <svg class="peixe peixe1" viewBox="0 0 48 48">
+            <path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z" />
+            <circle cx="16" cy="22" r="1.8" fill="#050f1c" />
+        </svg>
+        <svg class="peixe peixe2" viewBox="0 0 48 48">
+            <path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z" />
+            <circle cx="16" cy="22" r="1.8" fill="#050f1c" />
+        </svg>
+        <svg class="peixe peixe3" viewBox="0 0 48 48">
+            <path fill="currentColor" d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z" />
+            <circle cx="16" cy="22" r="1.8" fill="#050f1c" />
+        </svg>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__barra">
+            <a class="logo" href="index.html"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+                    stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 24c7-9 19-11 28-4l10-7v21l-10-7c-9 7-21 5-28-3Z" />
+                    <circle cx="16" cy="22" r="1.8" fill="currentColor" stroke="none" />
+                </svg><strong>Aqua<span>Tech</span></strong></a>
+            <nav class="menu">
+                <a href="index.html" aria-current="page">Início</a>
+                <a href="configuracao.html">Configuração</a>
+                <a href="componentes.html">Componentes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- TOPO -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero__texto">
+                    <h1><em>AQUATECH</em>Alimentador Automático</h1>
+                    <p>O AquaTech alimenta seus peixes na hora certa e na quantidade certa. Seu aquário sempre bem
+                        cuidado, mesmo quando você não está por perto.</p>
+                    <a class="botao" href="#problema">Conheça o projeto</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEMA E SOLUÇÃO -->
+        <section class="secao" id="problema">
+            <div class="container linha col-2">
+                <article class="card pro-sol">
+                    <span class="selo selo--erro">!</span>
+                    <div>
+                        <h2>O problema</h2>
+                        <p>Normalmente, a alimentação de peixes de aquário depende da rotina e da atenção do dono.
+                            Portanto, pessoas que possuem aquários podem esquecer de alimentar os peixes ou colocar uma
+                            quantidade incorreta de ração, podendo prejudicar a alimentação adequada dos animais.</p>
+                        <p>Além disso, quando o dono precisa ficar algum tempo longe de casa, manter horários adequados
+                            de alimentação pode ser difícil.</p>
+                    </div>
+                </article>
+                <article class="card pro-sol">
+                    <span class="selo selo--ok">&#10003;</span>
+                    <div>
+                        <h2>A solução</h2>
+                        <p>A proposta é desenvolver um alimentador automático para aquários, utilizando Arduino e
+                            componentes eletrônicos. O sistema possibilita configurar horários e quantidades de porções
+                            de ração para cada refeição dos peixes.</p>
+                        <p>Um servo motor movimenta o mecanismo do alimentador, levando a ração até a abertura de saída
+                            para que ela seja liberada no aquário.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PRINCIPAIS RECURSOS -->
+        <section class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">Principais recursos</h2>
+                <div class="linha col-4">
+                    <article class="card recurso"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="6" y="9" width="36" height="32" rx="5" />
+                            <path d="M6 19h36M15 5v8M33 5v8M15 28h6M27 28h6M15 34h6" />
+                        </svg>
+                        <h3>Programação fácil</h3>
+                        <p>Até 3 refeições programadas, com horário definido.</p>
+                    </article>
+                    <article class="card recurso"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="16" cy="16" r="5" />
+                            <circle cx="32" cy="22" r="7" />
+                            <circle cx="17" cy="35" r="4" />
+                        </svg>
+                        <h3>Porções controladas</h3>
+                        <p>Até 20 porções por refeição. Sem excesso de ração.</p>
+                    </article>
+                    <article class="card recurso"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="24" cy="24" r="18" />
+                            <path d="M24 12v12l8 5" />
+                        </svg>
+                        <h3>Relógio interno</h3>
+                        <p>Controla os horários programados e mostra tudo no LCD.</p>
+                    </article>
+                    <article class="card recurso"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M24 5C18 14 12 21 12 28a12 12 0 0 0 24 0c0-7-6-14-12-23Z" />
+                            <path d="M18 29c1 4 4 6 8 6" />
+                        </svg>
+                        <h3>Limpeza em dia</h3>
+                        <p>Conta os dias desde a última limpeza do aquário.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALÉM DA ALIMENTAÇÃO AUTOMÁTICA -->
+        <section class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">Além da alimentação automática</h2>
+                <ul class="lista-check lista-larga">
+                    <li>LCD 16x2 para mostrar horários, refeições e informações do aquário</li>
+                    <li>Botões para configurar os horários e as quantidades de ração</li>
+                    <li>Relógio interno, que controla os horários programados</li>
+                    <li>LED de iluminação, indicando o período do dia</li>
+                    <li>Contador de dias desde a última limpeza do aquário</li>
+                    <li>Possibilidade de adicionar ou excluir refeições</li>
+                    <li>Controle de até 3 refeições programadas, com até 20 porções por refeição</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA (3 espaços para imagens) -->
+        <section class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">Como funciona</h2>
+                <div class="linha col-3">
+                    <article class="card passo">
+                        <div class="imagem-vazia">
+                            <span class="passo__numero">1</span>
+                            <img src="assets/colocando-comida.jpeg"
+                                alt="Mão colocando ração no reservatório do alimentador">
+                        </div>
+                        <p>Você coloca a ração no reservatório.</p>
+                    </article>
+                    <article class="card passo">
+                        <div class="imagem-vazia">
+                            <span class="passo__numero">2</span>
+                            <img src="assets/configurando.jpeg" alt="Visor LCD mostrando o horário da refeição">
+                        </div>
+                        <p>Define os horários e as porções pelos botões, olhando o LCD.</p>
+                    </article>
+                    <article class="card passo">
+                        <div class="imagem-vazia">
+                            <span class="passo__numero">3</span>
+                            <img src="assets/caindo-comida.jpeg" alt="Ração caindo no aquário">
+                        </div>
+                        <p>O servo motor libera a ração automaticamente.</p>
+                    </article>
+                </div>
+            </div>
+                <br><br><br>
+            <div class="botao-container">
+                <a href="https://youtu.be/W58ll4a4Y-Y?si=tgy9fdOVKe6456YS" class="botao" target="_blank"
+                    rel="noopener noreferrer">
+
+                    Assistir Apresentação aqui!
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="currentColor" style="vertical-align: middle; margin-left: 8px;">
+                        <path
+                            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- PARA QUEM É -->
+        <section class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">Para quem é</h2>
+                <p class="publico-intro">Todas as pessoas que possuem aquários, principalmente:</p>
+                <ul class="lista-check lista-larga">
+                    <li>Pessoas com rotina corrida que não conseguem alimentar os peixes nos horários corretos</li>
+                    <li>Empresas que possuem muitos aquários e precisam facilitar a alimentação dos peixes</li>
+                    <li>Pessoas que vão viajar e não conseguem alimentar os peixes durante esse período</li>
+                    <li>Pessoas que trabalham com aquarismo e possuem muitos aquários, dificultando o cuidado adequado
+                        de todos eles</li>
+                    <li>Pessoas que esquecem com frequência de realizar a alimentação</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- BENEFÍCIOS -->
+        <section class="secao">
+            <div class="container linha col-2 beneficios">
+                <div>
+                    <h2>Benefícios</h2>
+                    <ul class="lista-check">
+                        <li>Peixes alimentados na hora certa</li>
+                        <li>Nada de ração demais ou de menos</li>
+                        <li>Tranquilidade para viajar</li>
+                    </ul>
+                </div>
+                <p class="frase">Cuidar do seu aquário nunca foi <span>tão fácil!</span></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <strong>AquaTech</strong>
+        <p>Etec Bento Quirino &middot; 1º Desenvolvimento de Sistemas, Manhã, Turma B</p>
+        <p>Sistemas Embarcados e IoT &middot; Prof. Tiago Jesus de Souza</p>
+        <p class="footer__equipe">Feito por: <span>Miguel Tokiaki Takahassi Nakashima</span><span>Wesley Henrique
+                Cardoso Bueno</span><span>Nicolas Barbosa do Amaral</span><span>Murilo Barco Ianes</span></p>
+    </footer>
+
+</body>
+
+</html>
