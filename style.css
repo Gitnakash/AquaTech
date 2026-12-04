@@ -1126,3 +1126,7 @@ h1, h2, h3 {
         font-size: 14px;
     }
 }
+
+#problema {
+    scroll-margin-top: 50px;
+}
